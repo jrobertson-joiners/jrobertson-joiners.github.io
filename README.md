@@ -6,7 +6,7 @@ Website for Jamie Robertson Joiners - joinery-led building contractor in Stirlin
 
 ## Tech Stack
 
-- **Framework:** [Astro](https://astro.build/) v7 (7.3.2)
+- **Framework:** [Astro](https://astro.build/) v7
 - **Styling:** [Tailwind CSS](https://tailwindcss.com/) v4
 - **Hosting:** GitHub Pages
 - **Image Optimization:** Sharp
@@ -33,7 +33,7 @@ npm run preview
 
 ## Analytics
 
-Google Analytics 4 is off until `gaMeasurementId` in `astro/src/data/site.ts` is set to the property's `G-` ID. Setting it renders the gtag snippet, allows the Google hosts in the Content Security Policy, and switches the privacy policy's cookies section.
+Google Analytics 4 is on: `gaMeasurementId` in `astro/src/data/site.ts` holds the property's `G-` ID (`G-R33LZFKRGS`). While it is set, the site renders the gtag snippet, allows the Google hosts in the Content Security Policy, and shows the cookies section of the privacy policy. Emptying it turns all three off. The site sends three conversion events: `phone_call`, `whatsapp_click` and `generate_lead` (contact form).
 
 ## Deployment
 
