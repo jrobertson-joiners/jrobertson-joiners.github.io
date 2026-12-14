@@ -13,7 +13,7 @@ Website for Jamie Robertson Joiners - joinery-led building contractor in Stirlin
 
 ## Development
 
-Node 22.12.0 is pinned in `astro/.nvmrc` (`nvm use` picks it up).
+Node 26.15.0 is pinned in `astro/.nvmrc` (`nvm use` picks it up).
 
 ```bash
 cd astro
