@@ -6,7 +6,7 @@ import ProjectSchema from '../../components/schema/ProjectSchema.astro';
 import BreadcrumbSchema from '../../components/schema/BreadcrumbSchema.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import { getCollection, render } from 'astro:content';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { absUrl } from '../../data/site';
 
 export async function getStaticPaths() {
@@ -28,13 +28,41 @@ const imageSrc = typeof project.data.image === 'string'
 const fullImageUrl = imageSrc.startsWith('http')
   ? imageSrc
   : absUrl(imageSrc);
+
+// completedDate is display text ("April 2016", "2024"). schema.org needs ISO 8601.
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+function toIsoDate(text: string): string | undefined {
+  const monthYear = text.trim().match(/^([A-Za-z]+)\s+(\d{4})$/);
+  if (monthYear) {
+    const month = MONTHS.indexOf(monthYear[1].toLowerCase()) + 1;
+    return month > 0 ? `${monthYear[2]}-${String(month).padStart(2, '0')}` : undefined;
+  }
+  return /^\d{4}$/.test(text.trim()) ? text.trim() : undefined;
+}
+// Each gallery photo gets a small thumbnail (the <Image> below) and a
+// full-size rendition that the lightbox loads only when the photo is opened.
+// Social preview: the project photo as a JPEG at the 1200x630 shape. Astro
+// never upscales, so a smaller photo keeps its own width.
+const ogWidth = Math.min(1200, project.data.image.width);
+const ogHeight = Math.round((ogWidth * 630) / 1200);
+const og = await getImage({ src: project.data.image, width: ogWidth, height: ogHeight, fit: 'cover', format: 'jpeg', quality: 80 });
+
+const gallery = await Promise.all(
+  (project.data.gallery ?? []).map(async (image) => ({
+    image,
+    full: (await getImage({ src: image, format: 'webp', quality: 85 })).src,
+  })),
+);
 ---
 
 <Base
   title={`${project.data.title} | Portfolio | Jamie Robertson Joiners`}
   description={project.data.description}
   canonicalPath={`/portfolio/${project.id}/`}
-  ogImage={imageSrc}
+  ogImage={og.src}
+  ogImageWidth={ogWidth}
+  ogImageHeight={ogHeight}
+  ogImageAlt={project.data.title}
 >
   <Fragment slot="head">
     <OrganizationSchema />
@@ -43,7 +71,7 @@ const fullImageUrl = imageSrc.startsWith('http')
       description={project.data.description}
       url={projectUrl}
       image={fullImageUrl}
-      datePublished={project.data.completedDate}
+      datePublished={toIsoDate(project.data.completedDate)}
       location={project.data.location}
     />
     <BreadcrumbSchema items={[
@@ -55,11 +83,11 @@ const fullImageUrl = imageSrc.startsWith('http')
   <!-- Hero Section -->
   <section class="bg-[var(--primary-dark)] text-white py-16">
     <div class="max-w-6xl mx-auto px-4">
-      <nav class="text-sm text-white/60 mb-4">
-        <a href="/" class="hover:text-white">Home</a>
-        <span class="mx-2">/</span>
-        <a href="/portfolio/" class="hover:text-white">Portfolio</a>
-        <span class="mx-2">/</span>
+      <nav class="text-sm text-white/60 mb-4" aria-label="Breadcrumb">
+        <a href="/" class="inline-block py-3 -my-3 hover:text-white">Home</a>
+        <span class="mx-2" aria-hidden="true">/</span>
+        <a href="/portfolio/" class="inline-block py-3 -my-3 hover:text-white">Portfolio</a>
+        <span class="mx-2" aria-hidden="true">/</span>
         <span class="text-white">{project.data.title}</span>
       </nav>
       <h1 class="text-4xl md:text-5xl font-bold mb-4">{project.data.title}</h1>
@@ -75,10 +103,11 @@ const fullImageUrl = imageSrc.startsWith('http')
           src={project.data.image} 
           alt={project.data.title}
           width={1600}
+          sizes="(min-width: 1152px) 1120px, 100vw"
           format="webp"
-          quality={95}
+          quality={85}
           class="w-full h-auto"
-          loading="eager"
+          priority
         />
       </div>
     </div>
@@ -114,37 +143,45 @@ const fullImageUrl = imageSrc.startsWith('http')
   </section>
 
   <!-- Gallery -->
-  {project.data.gallery && project.data.gallery.length > 0 && (
+  {gallery.length > 0 && (
     <section class="py-16 bg-[var(--light-gray)]">
       <div class="max-w-6xl mx-auto px-4">
         <h2 class="text-2xl font-bold text-slate-900 mb-6">Project Gallery</h2>
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {project.data.gallery.map((galleryImage, index: number) => (
-            <div class="rounded-xl overflow-hidden shadow-lg">
-              <Image 
-                src={galleryImage} 
-                alt={`${project.data.title} - Image ${index + 1}`}
-                width={800}
-                format="webp"
-                quality={90}
-                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300 cursor-pointer"
-                loading="lazy"
-                data-lightbox
-              />
-            </div>
+        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {gallery.map(({ image: galleryImage, full }, index: number) => (
+            <li>
+              <button
+                type="button"
+                data-lightbox-trigger
+                data-full={full}
+                aria-label={`View photo ${index + 1} of ${gallery.length}`}
+                class="group block w-full overflow-hidden rounded-xl shadow-lg cursor-zoom-in"
+              >
+                <Image
+                  src={galleryImage}
+                  alt={`${project.data.title}, photo ${index + 1} of ${gallery.length}`}
+                  width={800}
+                  sizes="(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw"
+                  format="webp"
+                  quality={80}
+                  class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                  loading="lazy"
+                />
+              </button>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )}
 
-  <Lightbox />
+  {gallery.length > 0 && <Lightbox />}
 
   <!-- Back to Portfolio -->
   <section class="py-8">
     <div class="max-w-4xl mx-auto px-4">
-      <a href="/portfolio/" class="inline-flex items-center text-[var(--accent-wood)] font-semibold hover:underline">
-        <svg xmlns="http://www.w3.org/2000/svg" class="mr-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <a href="/portfolio/" class="inline-flex items-center py-2.5 text-[var(--accent-wood)] font-semibold hover:underline">
+        <svg xmlns="http://www.w3.org/2000/svg" class="mr-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
         </svg>
         Back to Portfolio

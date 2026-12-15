@@ -13,10 +13,11 @@ const fieldClasses =
 
 <Base
   title="Contact Us | Jamie Robertson Joiners | Stirling"
-  description="Get in touch with Jamie Robertson Joiners for a free quote on joinery, kitchens, loft conversions, and building work in Stirling and Central Scotland."
+  description="Get in touch with Jamie Robertson Joiners for a free quote on joinery, kitchens, loft conversions, and building work in Stirling and the surrounding area."
   canonicalPath="/contact/"
 >
   <Fragment slot="head">
+    <link rel="preconnect" href="https://formspree.io" crossorigin />
     <OrganizationSchema />
     <ContactSchema />
     <BreadcrumbSchema items={[
@@ -81,7 +82,20 @@ const fieldClasses =
             </span>
             <div>
               <p class="text-xs uppercase tracking-wide text-white/70">Service Area</p>
-              <p class="text-lg font-semibold">Stirling & Central Scotland</p>
+              <p class="text-lg font-semibold">Stirling, Clackmannanshire &amp; the Trossachs</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="mt-1 text-[var(--accent-wood)]">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="9" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+              </svg>
+            </span>
+            <div>
+              <p class="text-xs uppercase tracking-wide text-white/70">Hours</p>
+              <p class="text-lg font-semibold">{SITE.hours}</p>
             </div>
           </li>
         </ul>
@@ -114,7 +128,7 @@ const fieldClasses =
           Send a quick message
         </h2>
         <p class="text-sm text-slate-600 mb-6">
-          Tell us a little about your project and we'll get back to you within one working day with a free, no-obligation quote.
+          Tell us a little about the job and we'll reply within one working day to arrange a free visit and a no-obligation quote.
         </p>
         <form id="contact-form" action={SITE.formspreeUrl} method="POST" class="space-y-5">
           <input type="hidden" name="_subject" value="New enquiry from website" />
@@ -139,7 +153,7 @@ const fieldClasses =
             </div>
             <input type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="phone-hint"
               class={fieldClasses}
-              placeholder={`e.g. ${SITE.phone}`} />
+              placeholder="e.g. 07700 900123" />
           </div>
           <div class="grid gap-5 sm:grid-cols-2">
             <div>
@@ -174,14 +188,14 @@ const fieldClasses =
               placeholder="Tell us about your project" required></textarea>
           </div>
           <button type="submit"
-            class="w-full rounded-full bg-[var(--accent-wood)] px-6 py-3 font-semibold text-white shadow-lg transition hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-[var(--accent-wood)] focus:ring-offset-2">
+            class="w-full rounded-full bg-[var(--accent-wood)] px-6 py-3 font-semibold text-white shadow-lg transition hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-[var(--accent-wood)] focus:ring-offset-2 disabled:cursor-wait disabled:opacity-60">
             Send Message
           </button>
           <div id="form-status" class="hidden text-center text-sm" tabindex="-1" aria-live="polite" data-review-url={SITE.googleReviewUrl}></div>
           <p class="text-xs text-slate-500 mt-3">
             By submitting this form, you agree that we may store and use your details to respond to your enquiry, as set
-            out in our <a href="/privacy/" class="underline hover:text-[var(--accent-wood)]">Privacy Policy</a>. We will
-            not share your information with third parties.
+            out in our <a href="/privacy/" class="underline hover:text-[var(--accent-wood)]">Privacy Policy</a>. We only
+            use your details to reply to your enquiry.
           </p>
         </form>
       </div>
@@ -193,7 +207,10 @@ const fieldClasses =
       const form = document.getElementById("contact-form") as HTMLFormElement;
       const status = document.getElementById("form-status") as HTMLElement;
 
+      const submitButton = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+
       const reviewUrl = status.dataset.reviewUrl;
+      const failedMessage = "Sorry, that didn't send. Please try again, or call or WhatsApp us instead.";
 
       function setStatus(
         message: string,
@@ -201,8 +218,8 @@ const fieldClasses =
         link?: { href: string; text: string },
       ) {
         const toneClass =
-          tone === 'success' ? 'text-green-700 font-medium'
-          : tone === 'error' ? 'text-red-700 font-medium'
+          tone === 'success' ? 'rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-green-800 font-medium'
+          : tone === 'error' ? 'rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-red-800 font-medium'
           : 'text-slate-600';
         status.className = `mt-4 text-center text-sm ${toneClass}`;
         status.setAttribute('role', tone === 'error' ? 'alert' : 'status');
@@ -224,8 +241,13 @@ const fieldClasses =
 
       async function handleSubmit(event: Event) {
         event.preventDefault();
+        // A second tap while the first request is in flight would send the
+        // enquiry twice.
+        if (submitButton.disabled) return;
         const data = new FormData(form);
 
+        submitButton.disabled = true;
+        submitButton.setAttribute('aria-busy', 'true');
         setStatus('Sending…', 'pending');
 
         try {
@@ -239,22 +261,20 @@ const fieldClasses =
 
           if (response.ok) {
             setStatus(
-              "Thank you for your message! We'll be in touch within one working day. For a faster reply, call or WhatsApp us anytime.",
+              "Thank you for your message! We'll be in touch within one working day. For a faster reply, call or WhatsApp us.",
               'success',
               reviewUrl ? { href: reviewUrl, text: 'Worked with us before? Leave us a review on Google.' } : undefined
             );
             form.reset();
             window.gtag?.('event', 'generate_lead', { lead_source: 'contact_form' });
           } else {
-            const result = await response.json();
-            if (Object.hasOwn(result, 'errors')) {
-              setStatus(result.errors.map((error: {message: string}) => error.message).join(", "), 'error');
-            } else {
-              setStatus("Oops! There was a problem submitting your form. Please call or WhatsApp us instead.", 'error');
-            }
+            setStatus(failedMessage, 'error');
           }
         } catch (error) {
-          setStatus("Oops! There was a problem submitting your form. Please call or WhatsApp us instead.", 'error');
+          setStatus(failedMessage, 'error');
+        } finally {
+          submitButton.disabled = false;
+          submitButton.removeAttribute('aria-busy');
         }
       }
 

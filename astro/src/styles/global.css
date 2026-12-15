@@ -18,10 +18,26 @@ html {
 }
 
 /* Visible keyboard focus everywhere (WCAG 2.4.7 / 2.4.11). */
-:focus-visible {
+:focus-visible:not([tabindex="-1"]) {
   outline: 2px solid var(--accent-wood);
   outline-offset: 2px;
   border-radius: 2px;
+}
+
+/* Elements focused from script (form status, skip-link target) are not
+   controls, so they get no ring. */
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+/* Modal dialogs (the gallery lightbox): keep scroll gestures from reaching
+   the page behind. */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 /* Respect users who prefer reduced motion. */

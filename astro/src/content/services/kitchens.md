@@ -1,15 +1,16 @@
 ---
-title: "Bespoke Kitchen Installation in Stirling"
+title: "Kitchen Fitting & Installation in Stirling"
+cardTitle: "Kitchen Fitting"
 seoTitle: "Bespoke Kitchen Fitting Stirling"
 description: "Expert kitchen fitting in Stirling, Dunblane and Bridge of Allan. Precision cabinet fitting, worktops, appliance integration and full kitchen renovations."
-shortDescription: "Precision cabinet fitting, clever storage tweaks, and appliance integration for homes across Stirling and Central Scotland."
+shortDescription: "Precision cabinet fitting, clever storage tweaks, and appliance integration."
 icon: '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9h18M3 15h18M9 3v18M15 3v18" /></svg>'
 order: 1
 ---
 
 ## Expert Kitchen Fitting in Stirling
 
-Transform your kitchen with precision joinery and professional installation. We specialise in fitting kitchens of all styles and sizes across Stirling and the wider Central Scotland area.
+We fit kitchens of all styles and sizes in and around Stirling, whether you have bought the units yourself or want us to source them.
 
 ### What We Offer
 
@@ -29,9 +30,9 @@ On installation day, we work methodically through each element, ensuring every u
 
 ### Why Choose Us
 
-- Detail-focused joiners with years of kitchen fitting experience
+- Led by Jamie, a joiner for over 20 years
 - Friendly, tidy workmanship from first visit to final handover
 - Clear timelines and honest pricing
-- Full cleanup and waste removal included
+- Full clean-up and waste removal included
 
 Ready to discuss your kitchen project? [Get in touch](/contact/) for a free, no-obligation quote.

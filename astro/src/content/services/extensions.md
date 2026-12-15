@@ -1,15 +1,16 @@
 ---
 title: "House Extensions & Additions in Stirling"
+cardTitle: "House Extensions"
 seoTitle: "House Extensions Stirling"
-description: "House extensions in Stirling and Central Scotland. Single-storey rear extensions, side returns and wrap-around builds managed by joinery-led contractors."
+description: "House extensions in Stirling and the surrounding area. Single-storey rear extensions, side returns and wrap-around builds managed by joinery-led contractors."
 shortDescription: "Single-storey rear extensions, side returns, and larger additions with full project management and multi-trade coordination."
 icon: '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>'
 order: 3
 ---
 
-## Home Extensions in Stirling & Central Scotland
+## Home Extensions in and around Stirling
 
-Need more space? A well-designed extension can transform how you live, adding valuable square footage while enhancing your property's appeal. As joinery-led building contractors, we manage the entire process from initial designs through to final handover.
+Need more space? A well-designed extension changes how you live in the house and adds floor space. As joinery-led building contractors, we manage the entire process from initial designs through to final handover.
 
 ### Types of Extension
 
@@ -19,14 +20,14 @@ We design and build a wide range of home extensions:
 - **Side return extensions** – Make use of narrow passageways on terraced and semi-detached properties
 - **Wrap-around extensions** – Combine rear and side extensions for maximum impact
 - **Two-storey extensions** – Add bedrooms, bathrooms, and living space over multiple floors
-- **Garage conversions** – Transform unused garage space into functional living areas
+- **Garage conversions** – Unused garage space turned into living areas
 
 ### Our Full-Service Approach
 
 As your building contractor, we handle:
 
-- **Planning and permissions** – Planning applications and Building Warrant submissions
-- **Design development** – Working with architects or providing our own technical drawings
+- **Planning and permissions** – Drawings, planning and building warrant applications, arranged through an architect or engineer we work with and included in the quote
+- **Design development** – Working with your own architect, or bringing in one we work with
 - **Groundworks and foundations** – Coordination with trusted groundworkers
 - **Structural work** – Timber frame, steels, and load-bearing alterations
 - **Roofing** – Flat roofs, pitched roofs, and lantern lights

@@ -17,7 +17,7 @@ const featuredProjects = await getCollection('projects', ({ data }) => data.feat
 
 <Base
   title="Joiners & Builders in Stirling | Jamie Robertson Joiners"
-  description="Local joiners and building contractors in Stirling. Bespoke kitchens, house extensions and loft conversions across Central Scotland since 2016."
+  description="Local joiners and building contractors in Stirling. Kitchens, extensions and loft conversions in Stirling, Clackmannanshire and the Trossachs since 2016."
   canonicalPath="/"
 >
   <Fragment slot="head">
@@ -36,10 +36,10 @@ const featuredProjects = await getCollection('projects', ({ data }) => data.feat
           Local Joiner & Building Contractor in Stirling
         </p>
         <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-4 text-center md:text-left">
-          Expert Joiners & Builders in Central Scotland
+          Joiners & Builders in Stirling
         </h1>
         <p class="text-lg text-white/80 mb-8 leading-relaxed text-center md:text-left">
-          Professional, reliable joinery and building services in Stirling, Dunblane, and Bridge of Allan. From bespoke kitchen fitting and loft conversions to house extensions, we deliver quality craftsmanship on every project.
+          Kitchens, loft conversions, extensions and general joinery for homes in Stirling, Dunblane, Bridge of Allan and the villages around them.
         </p>
         <div class="flex flex-col sm:flex-row gap-4 sm:justify-center md:justify-start">
           <a href="/contact/" class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 font-semibold text-[var(--primary-dark)] shadow-lg shadow-white/20 hover:bg-slate-100">
@@ -59,7 +59,7 @@ const featuredProjects = await getCollection('projects', ({ data }) => data.feat
         <ul class="space-y-3">
           <li class="flex items-center gap-3">
             <span class="h-2 w-2 rounded-full bg-[var(--accent-wood)] shrink-0"></span>
-            Detail-focused local joiners with decades of combined experience
+            Led by Jamie, a joiner for over 20 years
           </li>
           <li class="flex items-center gap-3">
             <span class="h-2 w-2 rounded-full bg-[var(--accent-wood)] shrink-0"></span>
@@ -83,7 +83,7 @@ const featuredProjects = await getCollection('projects', ({ data }) => data.feat
       </div>
       <div>
         <p class="text-2xl font-bold text-[var(--primary-dark)]">20+ years</p>
-        <p class="mt-1 text-sm text-slate-600">Hands-on experience</p>
+        <p class="mt-1 text-sm text-slate-600">Jamie's time as a joiner</p>
       </div>
       <div>
         <p class="text-2xl font-bold text-[var(--primary-dark)]">Fully insured</p>
@@ -104,14 +104,14 @@ const featuredProjects = await getCollection('projects', ({ data }) => data.feat
           <p class="text-sm font-semibold text-[var(--accent-wood)] mb-2">What we do best</p>
           <h2 class="text-3xl font-bold text-slate-900">Our Services</h2>
         </div>
-        <a href="/services/" class="mt-4 md:mt-0 text-[var(--accent-wood)] font-medium hover:underline">
-          View all services →
+        <a href="/services/" class="mt-2 md:mt-0 inline-block py-2.5 md:py-0 text-[var(--accent-wood)] font-medium hover:underline">
+          View all services <span aria-hidden="true">→</span>
         </a>
       </div>
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {services.map(service => (
           <ServiceCard
-            title={service.data.title}
+            title={service.data.cardTitle ?? service.data.title}
             description={service.data.shortDescription}
             icon={service.data.icon}
             href={`/services/${service.id}/`}
@@ -128,12 +128,12 @@ const featuredProjects = await getCollection('projects', ({ data }) => data.feat
         <p class="text-sm font-semibold text-[var(--accent-wood)] mb-2">About us</p>
         <h2 class="text-3xl font-bold text-slate-900 mb-4">Joiners in Stirling since 2016</h2>
         <p class="text-slate-600 mb-4">
-          Jamie Robertson Joiners has been trading since March 2016, growing from a small workshop serving neighbours into a trusted team covering Stirling and the wider Central Scotland area.
+          Jamie Robertson Joiners has been trading since March 2016, growing from a small workshop serving neighbours into a trusted team covering Stirling, Clackmannanshire and the Trossachs.
         </p>
         <p class="text-slate-600 mb-6">
-          Our roots are in joinery – from structural timber work and bespoke kitchens to internal finishings and custom storage – but we also coordinate the other trades needed to take your project from first ideas through to completion.
+          Our roots are in joinery – from structural timber work and fitted kitchens to internal finishings and custom storage – but we also coordinate the other trades needed to take your project from first ideas through to completion.
         </p>
-        <a href="/about/" class="inline-flex items-center text-[var(--accent-wood)] font-semibold hover:underline">
+        <a href="/about/" class="inline-flex items-center py-2.5 md:py-0 text-[var(--accent-wood)] font-semibold hover:underline">
           Learn more about us
           <svg xmlns="http://www.w3.org/2000/svg" class="ml-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -143,7 +143,7 @@ const featuredProjects = await getCollection('projects', ({ data }) => data.feat
       <div class="relative h-64 lg:h-80 rounded-2xl overflow-hidden shadow-xl">
         <Image
           src={entrywayImage}
-          alt="Finished hardwood entryway and joinery by Jamie Robertson Joiners, Stirling"
+          alt="Timber-clad extension with glazed doors and a porch canopy on a sandstone house, by Jamie Robertson Joiners"
           width={800}
           height={600}
           quality={80}
@@ -165,10 +165,10 @@ const featuredProjects = await getCollection('projects', ({ data }) => data.feat
         <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-10">
           <div>
             <p class="text-sm font-semibold text-[var(--accent-wood)] mb-2">Our work</p>
-            <h2 class="text-3xl font-bold text-slate-900">Featured Projects</h2>
+            <h2 class="text-3xl font-bold text-slate-900">{featuredProjects.length > 1 ? 'Featured Projects' : 'From Our Portfolio'}</h2>
           </div>
-          <a href="/portfolio/" class="mt-4 md:mt-0 text-[var(--accent-wood)] font-medium hover:underline">
-            View all projects →
+          <a href="/portfolio/" class="mt-2 md:mt-0 inline-block py-2.5 md:py-0 text-[var(--accent-wood)] font-medium hover:underline">
+            {featuredProjects.length > 1 ? 'View all projects' : 'View the portfolio'} <span aria-hidden="true">→</span>
           </a>
         </div>
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

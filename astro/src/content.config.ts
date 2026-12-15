@@ -8,6 +8,9 @@ const servicesCollection = defineCollection({
   schema: z.object({
     title: z.string(),
     seoTitle: z.string().optional(),
+    // Short name for cards and lists on other pages, where the page H1
+    // (`title`, which may name Stirling) would read wrongly.
+    cardTitle: z.string().optional(),
     description: z.string(),
     shortDescription: z.string(),
     icon: z.string(),
@@ -44,6 +47,9 @@ const areasCollection = defineCollection({
     postcodes: z.array(z.string()),
     council: z.string(),                   // planning / building standards authority
     covers: z.array(z.enum(serviceAreas)), // serviceAreas entries this page represents
+    // Shown as a visible accordion and as FAQPage structured data. Answers
+    // must only state what the page body already says.
+    faqs: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
     order: z.number(),
   }),
 });

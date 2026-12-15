@@ -3,7 +3,11 @@ interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
+  /** Site-relative or absolute URL of a 1200x630 preview image. Defaults to a job photo. */
   ogImage?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogImageAlt?: string;
   ogType?: 'website' | 'article';
   noindex?: boolean;
 }
@@ -12,7 +16,10 @@ const {
   title,
   description,
   canonicalPath = '',
-  ogImage = '/i/logo-16x9.jpg',
+  ogImage,
+  ogImageWidth,
+  ogImageHeight,
+  ogImageAlt = 'Timber-clad extension by Jamie Robertson Joiners, joiners and building contractors in Stirling',
   ogType = 'website',
   noindex = false,
 } = Astro.props;
@@ -20,12 +27,18 @@ const {
 import { SITE } from '../data/site';
 const siteUrl = SITE.url;
 const canonicalUrl = `${siteUrl}${canonicalPath}`;
-const fullOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
+// Default social preview: a real job photo cropped to 1200x630.
+const defaultOg = await getImage({ src: defaultOgPhoto, width: 1200, height: 630, fit: 'cover', format: 'jpeg', quality: 80 });
+const ogSrc = ogImage ?? defaultOg.src;
+const ogWidth = ogImage ? ogImageWidth : 1200;
+const ogHeight = ogImage ? ogImageHeight : 630;
+const fullOgImage = ogSrc.startsWith('http') ? ogSrc : `${siteUrl}${ogSrc}`;
 // Google Analytics 4 is only rendered when a measurement ID is configured.
 const gaId = SITE.gaMeasurementId;
 
 import '../styles/global.css';
-import { Font } from 'astro:assets';
+import { Font, getImage } from 'astro:assets';
+import defaultOgPhoto from '../assets/images/entryway.jpg';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StickyCTA from '../components/StickyCTA.astro';
@@ -63,9 +76,9 @@ import StickyCTA from '../components/StickyCTA.astro';
   <meta property="og:description" content={description} />
   {!noindex && <meta property="og:url" content={canonicalUrl} />}
   <meta property="og:image" content={fullOgImage} />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="675" />
-  <meta property="og:image:alt" content="Jamie Robertson Joiners - Joinery and Building Contractor in Stirling" />
+  {ogWidth && <meta property="og:image:width" content={String(ogWidth)} />}
+  {ogHeight && <meta property="og:image:height" content={String(ogHeight)} />}
+  <meta property="og:image:alt" content={ogImageAlt} />
   <meta property="og:site_name" content={SITE.title} />
 
   <!-- Twitter Card -->
@@ -73,11 +86,10 @@ import StickyCTA from '../components/StickyCTA.astro';
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={fullOgImage} />
-  <meta name="twitter:image:alt" content="Jamie Robertson Joiners - Joinery and Building Contractor in Stirling" />
+  <meta name="twitter:image:alt" content={ogImageAlt} />
 
   <title>{title}</title>
   
-  <link rel="preconnect" href="https://formspree.io">
   {gaId && <link rel="preconnect" href="https://www.googletagmanager.com">}
   {gaId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>}
   <Font cssVariable="--font-inter" preload />
@@ -89,7 +101,7 @@ import StickyCTA from '../components/StickyCTA.astro';
 </head>
 
 <body class="bg-white text-slate-900 overflow-x-hidden">
-  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-slate-900">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-slate-900">
     Skip to main content
   </a>
   

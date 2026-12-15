@@ -27,7 +27,7 @@ const projectsListSchema = projects.length > 0 ? {
 
 <Base
   title="Portfolio | Jamie Robertson Joiners | Stirling"
-  description="View our portfolio of completed joinery and building projects across Stirling and Central Scotland. Kitchens, loft conversions, extensions, and more."
+  description="Photos from jobs built by Jamie Robertson Joiners, joiners and building contractors in Stirling. More projects are being added."
   canonicalPath="/portfolio/"
 >
   <Fragment slot="head">
@@ -44,7 +44,7 @@ const projectsListSchema = projects.length > 0 ? {
       <p class="text-sm font-semibold text-orange-200 mb-2">Our work</p>
       <h1 class="text-4xl md:text-5xl font-bold mb-4">Portfolio</h1>
       <p class="text-lg text-white/80 max-w-2xl">
-        Browse our recent projects to see the quality of our workmanship across kitchens, extensions, loft conversions, and more.
+        Photos from jobs we have built. More projects are being added.
       </p>
     </div>
   </section>
@@ -60,6 +60,7 @@ const projectsListSchema = projects.length > 0 ? {
               description={project.data.description}
               image={project.data.image}
               href={`/portfolio/${project.id}/`}
+              headingLevel="h2"
             />
           ))}
         </div>

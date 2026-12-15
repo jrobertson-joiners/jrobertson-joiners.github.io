@@ -1,6 +1,6 @@
 ---
-title: "Torosay House Build"
-description: "Our own house – we built it. We are particularly proud of the custom staircase and joinery finishes throughout."
+title: "Torosay House Renovation"
+description: "Our own home: a cottage stripped back, re-roofed, extended and refitted, with a custom staircase and joinery finishes throughout."
 image: "../../assets/images/projects/torosay/1.png"
 gallery:
   - "../../assets/images/projects/torosay/2.png"
@@ -29,9 +29,9 @@ completedDate: "April 2016"
 featured: true
 ---
 
-## Our Home – Built From the Ground Up
+## Our Home – Stripped Back and Rebuilt
 
-This is our own home – we built it ourselves. As a joiner-led project, we took pride in every detail, from the structural work right through to the final finishes.
+This is our own home. We took an existing cottage back to its shell, re-roofed it, extended it and refitted it throughout. As a joiner-led project, we took pride in every detail, from the structural work right through to the final finishes.
 
 ### Custom Staircase
 
@@ -49,6 +49,6 @@ Throughout the property, you'll find examples of quality joinery work:
 
 ### A True Showcase
 
-Building our own home gave us the opportunity to showcase what's possible when you have complete creative freedom. Every element was considered, from the initial design through to the finishing touches.
+Renovating our own home gave us the opportunity to showcase what's possible when you have complete creative freedom. Every element was considered, from the initial design through to the finishing touches.
 
 This project represents the standard of work we bring to every job – attention to detail, quality materials, and craftsmanship you can see and feel.

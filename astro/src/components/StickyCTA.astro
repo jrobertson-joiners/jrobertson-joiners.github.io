@@ -1,20 +1,25 @@
 ---
 /**
  * Sticky Mobile CTA - Floating call/WhatsApp button on mobile devices
- * Only shows on scroll after hero section
+ * Shows after 400px of scroll and hides again when the footer is in view.
+ * Not rendered on /contact/, where it would cover the form fields and the
+ * same actions are already on the page.
  */
 import { SITE, whatsappHref } from '../data/site';
 import PhoneIcon from './icons/PhoneIcon.astro';
 import WhatsAppIcon from './icons/WhatsAppIcon.astro';
+
+const show = !Astro.url.pathname.startsWith('/contact');
 ---
 
+{show && (
+<Fragment>
 <!-- Sticky Mobile CTA - only visible on mobile -->
 <div id="sticky-cta" data-cta-location="sticky" class="fixed left-4 right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 md:hidden invisible translate-y-24 opacity-0 transition-all duration-300">
   <div class="flex gap-2">
     <a
       href={`tel:${SITE.phoneTel}`}
       class="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--primary-dark)] px-6 py-3 font-semibold text-white shadow-lg transition hover:bg-blue-800"
-      aria-label={`Call us on ${SITE.phone}`}
     >
       <PhoneIcon />
       Call Now
@@ -31,6 +36,8 @@ import WhatsAppIcon from './icons/WhatsAppIcon.astro';
     </a>
   </div>
 </div>
+</Fragment>
+)}
 
 <script>
   // Show/hide sticky CTA based on scroll position

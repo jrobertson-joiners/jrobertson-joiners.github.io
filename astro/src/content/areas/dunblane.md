@@ -6,10 +6,15 @@ intro: "Ten minutes up the A9 from Stirling. Kitchens, loft conversions, extensi
 postcodes: ["FK15"]
 council: "Stirling Council"
 covers: ["Dunblane"]
+faqs:
+  - question: "Do you charge extra to travel to Dunblane?"
+    answer: "No. Dunblane is about ten minutes up the A9 from our Stirling base, and there is no travel premium on the quote."
+  - question: "Who deals with planning and building warrants in Dunblane?"
+    answer: "Stirling Council. Conservation area rules apply in the old town around the Cathedral, which can affect window styles and external materials. We arrange the drawings and the building warrant application through an architect or engineer we work with, and include it in the quote."
+  - question: "What work do you do most often in Dunblane?"
+    answer: "Loft conversions in bungalows and 1960s to 1980s family homes, rear and side extensions to open up a kitchen-diner, and period joinery in the old town."
 order: 2
 ---
-
-## Joiners and builders in Dunblane
 
 Dunblane is a short run up the A9 from our Stirling base, so a site visit is easy to fit in and there is no travel premium on the quote. It is one of the areas we cover most often.
 
@@ -21,19 +26,4 @@ Dunblane is a short run up the A9 from our Stirling base, so a site visit is eas
 
 ## Planning and building warrants
 
-Dunblane sits within the Stirling Council area, so planning applications and building warrants go to Stirling Council. Conservation area rules apply in the old town, which can affect window styles, external materials and what counts as permitted development. We will tell you at the quote stage if your project is likely to need a warrant or planning consent, and can bring in an architect or engineer where drawings are required.
-
-## What we do in Dunblane
-
-- Bespoke kitchen fitting, including worktops and appliance integration
-- Loft conversions, dormers and roof-light rooms
-- Single and two-storey extensions, managed from foundations to finish
-- Period joinery: sash and case windows, doors, staircases and mouldings
-- General joinery, built-in storage and repairs
-
-## Working with us
-
-- Free site visit and written quote, with no obligation
-- One contractor managing joinery, plumbing, electrics and plastering
-- Fully insured, with over 20 years of hands-on joinery experience
-- Based in Stirling since 2016
+Dunblane sits within the Stirling Council area, so planning applications and building warrants go to Stirling Council. Conservation area rules apply in the old town, which can affect window styles, external materials and what counts as permitted development. We will tell you at the quote stage if your project is likely to need a warrant or planning consent. We arrange the drawings and the building warrant application through an architect or engineer we work with, and include it in the quote.

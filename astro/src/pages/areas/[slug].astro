@@ -5,8 +5,10 @@ import ContactCTA from '../../components/ContactCTA.astro';
 import OrganizationSchema from '../../components/schema/OrganizationSchema.astro';
 import ServiceSchema from '../../components/schema/ServiceSchema.astro';
 import BreadcrumbSchema from '../../components/schema/BreadcrumbSchema.astro';
+import FAQSchema from '../../components/schema/FAQSchema.astro';
+import FAQAccordion from '../../components/FAQAccordion.astro';
 import { getCollection, render } from 'astro:content';
-import { absUrl } from '../../data/site';
+import { SITE, absUrl } from '../../data/site';
 
 export async function getStaticPaths() {
   const areas = (await getCollection('areas')).sort((a, b) => a.data.order - b.data.order);
@@ -18,6 +20,7 @@ export async function getStaticPaths() {
 
 const { area } = Astro.props;
 const { Content } = await render(area);
+const faqs = area.data.faqs;
 
 const areaPath = `/areas/${area.id}/`;
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
@@ -46,15 +49,16 @@ const otherAreas = (await getCollection('areas'))
       { name: 'Areas', path: '/areas/' },
       { name: area.data.title, path: areaPath }
     ]} />
+    {faqs.length > 0 && <FAQSchema faqs={faqs} />}
   </Fragment>
 
   <!-- Hero Section -->
   <section class="bg-[var(--primary-dark)] text-white py-16">
     <div class="max-w-6xl mx-auto px-4">
       <nav class="text-sm text-white/70 mb-4" aria-label="Breadcrumb">
-        <a href="/" class="hover:text-white">Home</a>
+        <a href="/" class="inline-block py-3 -my-3 hover:text-white">Home</a>
         <span class="mx-2" aria-hidden="true">/</span>
-        <a href="/areas/" class="hover:text-white">Areas</a>
+        <a href="/areas/" class="inline-block py-3 -my-3 hover:text-white">Areas</a>
         <span class="mx-2" aria-hidden="true">/</span>
         <span class="text-white">{area.data.title}</span>
       </nav>
@@ -75,6 +79,16 @@ const otherAreas = (await getCollection('areas'))
     </div>
   </section>
 
+  <!-- Area FAQs -->
+  {faqs.length > 0 && (
+    <section class="pb-16">
+      <div class="max-w-3xl mx-auto px-4">
+        <h2 class="text-2xl font-bold text-slate-900 mb-6">Common questions in {area.data.title}</h2>
+        <FAQAccordion faqs={faqs} />
+      </div>
+    </section>
+  )}
+
   <!-- Services -->
   <section class="py-16 bg-[var(--light-gray)]">
     <div class="max-w-6xl mx-auto px-4">
@@ -82,13 +96,25 @@ const otherAreas = (await getCollection('areas'))
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {services.map(s => (
           <ServiceCard
-            title={s.data.title}
+            title={s.data.cardTitle ?? s.data.title}
             description={s.data.shortDescription}
             icon={s.data.icon}
             href={`/services/${s.id}/`}
           />
         ))}
       </div>
+    </div>
+  </section>
+
+  <!-- Working with us: the same on every area page, so it lives here once -->
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">Working with us</h2>
+      <ul class="space-y-2 text-slate-700 list-disc pl-5">
+        <li>Free site visit and written quote, with no obligation</li>
+        <li>One contractor managing joinery, plumbing, electrics and plastering</li>
+        <li>Fully insured. Jamie has been a joiner for over 20 years and set up the company in {SITE.foundingYear}.</li>
+      </ul>
     </div>
   </section>
 
@@ -100,13 +126,13 @@ const otherAreas = (await getCollection('areas'))
         <ul class="flex flex-wrap gap-3 text-sm">
           {otherAreas.map(a => (
             <li>
-              <a href={`/areas/${a.id}/`} class="inline-block rounded-full border border-slate-200 px-4 py-2 text-slate-700 hover:border-[var(--accent-wood)] hover:text-[var(--accent-wood)]">
+              <a href={`/areas/${a.id}/`} class="inline-block rounded-full border border-slate-200 px-4 py-3 md:py-2 text-slate-700 hover:border-[var(--accent-wood)] hover:text-[var(--accent-wood)]">
                 {a.data.title}
               </a>
             </li>
           ))}
           <li>
-            <a href="/areas/" class="inline-block rounded-full border border-slate-200 px-4 py-2 text-slate-700 hover:border-[var(--accent-wood)] hover:text-[var(--accent-wood)]">
+            <a href="/areas/" class="inline-block rounded-full border border-slate-200 px-4 py-3 md:py-2 text-slate-700 hover:border-[var(--accent-wood)] hover:text-[var(--accent-wood)]">
               All areas
             </a>
           </li>

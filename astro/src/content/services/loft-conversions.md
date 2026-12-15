@@ -1,13 +1,14 @@
 ---
 title: "Loft Conversions & Attic Renovations"
+cardTitle: "Loft Conversions"
 seoTitle: "Loft Conversions Stirling"
 description: "Expert loft conversions in Stirling, Dunblane and Bridge of Allan. Attic renovations, dormers and Velux installation by local joinery-led builders."
-shortDescription: "Transform unused attic space into beautiful bedrooms, offices, or living areas with expert structural joinery."
+shortDescription: "Unused attic space turned into bedrooms, offices or living areas, with expert structural joinery."
 icon: '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>'
 order: 2
 ---
 
-## Loft Conversions in Stirling & Central Scotland
+## Loft Conversions in and around Stirling
 
 Unlock the hidden potential in your home with a professionally designed and built loft conversion. As joinery-led building contractors, we handle the structural timber work, internal finishings, and multi-trade coordination to deliver a finished space that adds real value to your property.
 
@@ -25,7 +26,7 @@ We work with all common loft conversion styles to suit your property and budget:
 Our loft conversion service typically covers:
 
 - Initial survey and feasibility assessment
-- Structural calculations and Building Warrant applications
+- Drawings, structural calculations and the building warrant application, arranged through an architect or engineer we work with
 - Floor strengthening and staircase installation
 - Dormer construction and roofing (if applicable)
 - Insulation to current Building Regulations standards
@@ -37,7 +38,7 @@ Our loft conversion service typically covers:
 ### Our Process
 
 1. **Initial consultation** – We visit to assess your loft space and discuss your requirements
-2. **Design and planning** – Detailed drawings and Building Warrant submission
+2. **Design and planning** – Drawings and the building warrant application, through an architect or engineer we work with
 3. **Preparation** – Scaffolding, material delivery, and site setup
 4. **Construction** – Structural work, weatherproofing, and internal fit-out
 5. **Finishing** – Decoration, flooring, and final snagging

@@ -31,7 +31,7 @@ export const serviceFaqs: Record<string, ServiceFaq[]> = {
     {
       question: 'Will my loft conversion need a building warrant?',
       answer:
-        'Most habitable loft conversions in Scotland require a building warrant. We can assist with the application and make sure the work meets Scottish Building Regulations.',
+        'Most habitable loft conversions in Scotland require a building warrant. We arrange the drawings and the building warrant application through an architect or engineer we work with, and include it in the quote.',
     },
     {
       question: 'What type of loft conversion is right for my home?',
@@ -48,7 +48,7 @@ export const serviceFaqs: Record<string, ServiceFaq[]> = {
     {
       question: 'Do you handle the building warrant and regulations?',
       answer:
-        'Yes — extensions normally require a building warrant, and we can assist with the application process and ensure the work meets Scottish Building Regulations.',
+        'Yes. Extensions normally require a building warrant. We arrange the drawings and the building warrant application through an architect or engineer we work with, and include it in the quote.',
     },
     {
       question: 'Can you manage the whole project, not just the joinery?',

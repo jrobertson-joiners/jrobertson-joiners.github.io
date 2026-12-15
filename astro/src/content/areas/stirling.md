@@ -6,6 +6,13 @@ intro: "Our home patch. Joinery and building work across the city and the villag
 postcodes: ["FK7", "FK8", "FK9"]
 council: "Stirling Council"
 covers: ["Stirling", "Bannockburn", "Cambusbarron", "St Ninians", "Cowie", "Plean", "Fallin"]
+faqs:
+  - question: "Which parts of Stirling do you cover?"
+    answer: "The city and the villages around it, including Bannockburn, St Ninians, Cambusbarron, Cowie, Plean and Fallin, in postcodes FK7, FK8 and FK9."
+  - question: "Do I need a building warrant for an extension or loft conversion in Stirling?"
+    answer: "Normally, yes. Stirling Council is both the planning authority and the building standards authority. We arrange the drawings and the building warrant application through an architect or engineer we work with, and include it in the quote."
+  - question: "Can you match the original joinery in a King's Park or Old Town house?"
+    answer: "Yes. Much of our work there is matching what is already in the house: sash and case windows, panelled doors, skirtings, architraves and staircases in period profiles."
 order: 1
 ---
 
@@ -23,18 +30,4 @@ Stirling has a real mix of housing, and each type brings its own joinery work.
 
 ## Planning and building warrants in Stirling
 
-Stirling Council is both the planning authority and the building standards authority for the city and the surrounding villages. Extensions and loft conversions normally need a building warrant. Work in a conservation area or on a listed building may need planning permission or listed building consent where it would otherwise be permitted development. We deal with this regularly, will tell you at the quote stage which applies, and work with local architects and structural engineers when drawings and calculations are needed.
-
-## What we do in Stirling
-
-- Bespoke kitchen fitting, including worktops and appliance integration
-- Loft conversions, dormers and roof-light rooms
-- Single and two-storey extensions, managed from foundations to finish
-- General joinery: doors, windows, flooring, staircases, built-in storage and repairs
-
-## Working with us
-
-- Free site visit and written quote, with no obligation
-- One point of contact who manages the other trades
-- Fully insured, with over 20 years of hands-on joinery experience
-- Based in Stirling since 2016
+Stirling Council is both the planning authority and the building standards authority for the city and the surrounding villages. Extensions and loft conversions normally need a building warrant. Work in a conservation area or on a listed building may need planning permission or listed building consent where it would otherwise be permitted development. We will tell you at the quote stage which applies. We arrange the drawings and the building warrant application through an architect or engineer we work with, and include it in the quote.

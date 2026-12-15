@@ -1,5 +1,6 @@
 ---
-title: "Bespoke Joinery & Carpentry Services"
+title: "Joinery & Carpentry Services"
+cardTitle: "Joinery & Carpentry"
 seoTitle: "Joinery & Carpentry Stirling"
 description: "Professional joinery and carpentry services in Stirling and area. Internal doors, hardwood flooring, bespoke staircases, and custom storage solutions."
 shortDescription: "Doors, flooring, staircases, bespoke storage, and all aspects of interior carpentry and finishing work."
@@ -9,7 +10,7 @@ order: 4
 
 ## General Joinery Services in Stirling
 
-From fitting a single door to crafting bespoke staircases, our core joinery services cover everything you need to enhance, repair, or transform your home's interior and exterior woodwork.
+From fitting a single door to crafting bespoke staircases, our core joinery services cover everything you need to repair or improve your home's interior and exterior woodwork.
 
 ### What We Do
 
@@ -59,7 +60,7 @@ Beyond everyday joinery, we have particular experience in:
 
 ### Service Areas
 
-Based in Stirling (FK8), we work throughout Central Scotland including Bridge of Allan, Dunblane, Bannockburn, Doune, Callander, Aberfoyle, and the Trossachs area.
+Based in Stirling (FK8), we work in and around Stirling, including Bridge of Allan, Dunblane, Bannockburn, Doune, Callander, Aberfoyle, and the Trossachs area.
 
 ### Get a Quote
 

@@ -7,7 +7,7 @@ export const SITE = {
   legalName: 'Jamie Robertson Joiners Ltd',
   companyNumber: 'SC530240',
   url: 'https://jrobertson-joiners.co.uk',
-  description: 'Joinery-led building contractor in Stirling since 2016. Specialising in bespoke kitchens, loft conversions, extensions and full contract builds across Central Scotland.',
+  description: 'Joinery-led building contractor in Stirling since 2016. Kitchens, loft conversions, extensions and full contract builds in Stirling, Clackmannanshire and the Trossachs.',
   author: 'Jamie Robertson',
   foundingYear: 2016,
   email: 'info@jrobertson-joiners.co.uk',
@@ -16,6 +16,10 @@ export const SITE = {
   // `phoneTel` is the E.164 value used for tel: links and structured data.
   phone: '07917 113 063',
   phoneTel: '+447917113063',
+
+  // Opening hours as shown on the site. Keep in step with
+  // openingHoursSpecification in components/schema/OrganizationSchema.astro.
+  hours: 'Mon–Fri 8am–6pm · Sat 9am–1pm',
 
   // WhatsApp. `whatsappText` pre-fills the message to lower the barrier.
   whatsappUrl: 'https://wa.me/447917113063',

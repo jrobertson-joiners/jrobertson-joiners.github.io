@@ -24,11 +24,11 @@ const faqs = [
   },
   {
     question: "Do you handle building warrant applications?",
-    answer: "Yes, for projects that require building warrants (such as loft conversions and extensions), we can assist with the application process and ensure all work meets Scottish Building Regulations."
+    answer: "Yes. Loft conversions and extensions normally need a building warrant. We arrange the drawings and the building warrant application through an architect or engineer we work with, and include it in the quote."
   },
   {
     question: "How long have you been trading?",
-    answer: "Jamie Robertson Joiners has been trading since March 2016. Jamie has over two decades of hands-on experience in joinery and building work across Scotland."
+    answer: "Jamie has been a joiner for over 20 years and set up Jamie Robertson Joiners in March 2016."
   }
 ];
 
@@ -50,7 +50,7 @@ const servicesListSchema = {
 
 <Base
   title="Our Services | Jamie Robertson Joiners | Stirling"
-  description="Professional joinery and building services in Stirling and Central Scotland. Kitchens, loft conversions, extensions, and general joinery."
+  description="Professional joinery and building services in Stirling and the surrounding area. Kitchens, loft conversions, extensions, and general joinery."
   canonicalPath="/services/"
 >
   <Fragment slot="head">
@@ -79,7 +79,8 @@ const servicesListSchema = {
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {services.map(service => (
           <ServiceCard
-            title={service.data.title}
+            title={service.data.cardTitle ?? service.data.title}
+            headingLevel="h2"
             description={service.data.shortDescription}
             icon={service.data.icon}
             href={`/services/${service.id}/`}

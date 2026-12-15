@@ -1,148 +1,112 @@
 ---
 /**
- * Image Lightbox - Click to expand gallery images
- * Pure CSS + minimal JS, no dependencies
+ * Image lightbox for project galleries.
+ *
+ * A native modal <dialog>: the browser makes the page behind it inert, keeps
+ * focus inside, closes on Escape / the back gesture and returns focus to the
+ * thumbnail that opened it. Thumbnails are <button data-lightbox-trigger>
+ * elements wrapping an <img>, with the full-size photo URL in data-full
+ * (see pages/portfolio/[slug].astro).
  */
 ---
 
-<!-- Lightbox Overlay -->
-<div 
-  id="lightbox" 
-  class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4"
-  role="dialog"
-  aria-modal="true"
-  aria-label="Image lightbox"
+<dialog
+  id="lightbox"
+  aria-label="Project photos"
+  class="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none items-center justify-center border-0 bg-black/90 p-4 open:flex backdrop:bg-black/90"
 >
-  <button 
-    id="lightbox-close" 
-    class="absolute top-4 right-4 text-white hover:text-slate-300 transition-colors z-10"
-    aria-label="Close lightbox"
+  <form method="dialog">
+    <button
+      id="lightbox-close"
+      autofocus
+      class="absolute top-2 right-2 z-10 p-3 text-white hover:text-slate-300 transition-colors"
+      aria-label="Close photo viewer"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </form>
+
+  <button
+    type="button"
+    id="lightbox-prev"
+    class="absolute left-2 top-1/2 -translate-y-1/2 p-2 text-white hover:text-slate-300 transition-colors"
+    aria-label="Previous photo"
   >
-    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-    </svg>
-  </button>
-  
-  <button 
-    id="lightbox-prev" 
-    class="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:text-slate-300 transition-colors p-2"
-    aria-label="Previous image"
-  >
-    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
       <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
     </svg>
   </button>
-  
-  <button 
-    id="lightbox-next" 
-    class="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:text-slate-300 transition-colors p-2"
-    aria-label="Next image"
+
+  <button
+    type="button"
+    id="lightbox-next"
+    class="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-white hover:text-slate-300 transition-colors"
+    aria-label="Next photo"
   >
-    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
       <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
     </svg>
   </button>
-  
-  <img 
-    id="lightbox-image" 
-    src="" 
-    alt="" 
+
+  <!-- src is set when a photo is opened; an empty src would re-request the page -->
+  <img
+    id="lightbox-image"
+    alt=""
     class="max-h-[85vh] max-w-[90vw] object-contain rounded-lg shadow-2xl"
   />
-  
-  <p id="lightbox-caption" class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white text-sm bg-black/50 px-4 py-2 rounded-full"></p>
-</div>
+
+  <p id="lightbox-caption" aria-live="polite" class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white text-sm bg-black/50 px-4 py-2 rounded-full"></p>
+</dialog>
 
 <script>
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImage = document.getElementById('lightbox-image') as HTMLImageElement;
+  const lightbox = document.getElementById('lightbox') as HTMLDialogElement | null;
+  const lightboxImage = document.getElementById('lightbox-image') as HTMLImageElement | null;
   const lightboxCaption = document.getElementById('lightbox-caption');
-  const closeBtn = document.getElementById('lightbox-close');
   const prevBtn = document.getElementById('lightbox-prev');
   const nextBtn = document.getElementById('lightbox-next');
-  
-  let galleryImages: { src: string; alt: string }[] = [];
+
+  const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-lightbox-trigger]'));
   let currentIndex = 0;
-  
-  // Initialize gallery images
-  function initGallery() {
-    const images = document.querySelectorAll('[data-lightbox]');
-    galleryImages = Array.from(images).map((img) => ({
-      src: (img as HTMLImageElement).src,
-      alt: (img as HTMLImageElement).alt
-    }));
-    
-    images.forEach((img, index) => {
-      img.classList.add('cursor-zoom-in');
-      img.addEventListener('click', () => openLightbox(index));
+
+  function show(index: number) {
+    if (!lightboxImage || triggers.length === 0) return;
+    currentIndex = (index + triggers.length) % triggers.length;
+    const trigger = triggers[currentIndex];
+    const img = trigger.querySelector('img');
+    if (!img) return;
+    // data-full is the full-size photo; the thumbnail is the fallback.
+    lightboxImage.src = trigger.dataset.full || img.currentSrc || img.src;
+    lightboxImage.alt = img.alt;
+    if (lightboxCaption) lightboxCaption.textContent = `${currentIndex + 1} / ${triggers.length}`;
+  }
+
+  if (lightbox && triggers.length > 0) {
+    const single = triggers.length < 2;
+    if (prevBtn) prevBtn.hidden = single;
+    if (nextBtn) nextBtn.hidden = single;
+
+    triggers.forEach((trigger, index) => {
+      trigger.addEventListener('click', () => {
+        show(index);
+        lightbox.showModal();
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => show(currentIndex - 1));
+    nextBtn?.addEventListener('click', () => show(currentIndex + 1));
+
+    // The dialog fills the screen, so a click on it (not on a child) is a
+    // click on the dimmed area around the photo.
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+
+    lightbox.addEventListener('keydown', (event) => {
+      if (single) return;
+      if (event.key === 'ArrowLeft') show(currentIndex - 1);
+      if (event.key === 'ArrowRight') show(currentIndex + 1);
     });
   }
-  
-  function openLightbox(index: number) {
-    currentIndex = index;
-    updateLightboxImage();
-    lightbox?.classList.remove('hidden');
-    lightbox?.classList.add('flex');
-    document.body.style.overflow = 'hidden';
-  }
-  
-  function closeLightbox() {
-    lightbox?.classList.add('hidden');
-    lightbox?.classList.remove('flex');
-    document.body.style.overflow = '';
-  }
-  
-  function updateLightboxImage() {
-    if (lightboxImage && galleryImages[currentIndex]) {
-      lightboxImage.src = galleryImages[currentIndex].src;
-      lightboxImage.alt = galleryImages[currentIndex].alt;
-      if (lightboxCaption) {
-        lightboxCaption.textContent = `${currentIndex + 1} / ${galleryImages.length}`;
-      }
-    }
-    
-    // Show/hide nav buttons
-    if (prevBtn) prevBtn.style.display = galleryImages.length > 1 ? 'block' : 'none';
-    if (nextBtn) nextBtn.style.display = galleryImages.length > 1 ? 'block' : 'none';
-  }
-  
-  function nextImage() {
-    currentIndex = (currentIndex + 1) % galleryImages.length;
-    updateLightboxImage();
-  }
-  
-  function prevImage() {
-    currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
-    updateLightboxImage();
-  }
-  
-  // Event listeners
-  closeBtn?.addEventListener('click', closeLightbox);
-  prevBtn?.addEventListener('click', prevImage);
-  nextBtn?.addEventListener('click', nextImage);
-  
-  // Close on backdrop click
-  lightbox?.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
-  
-  // Keyboard navigation
-  document.addEventListener('keydown', (e) => {
-    if (lightbox?.classList.contains('hidden')) return;
-    
-    switch (e.key) {
-      case 'Escape':
-        closeLightbox();
-        break;
-      case 'ArrowLeft':
-        prevImage();
-        break;
-      case 'ArrowRight':
-        nextImage();
-        break;
-    }
-  });
-  
-  // Initialize on page load
-  initGallery();
 </script>

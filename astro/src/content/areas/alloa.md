@@ -6,10 +6,15 @@ intro: "Alloa and Tullibody, twenty minutes east of our Stirling base."
 postcodes: ["FK10"]
 council: "Clackmannanshire Council"
 covers: ["Alloa", "Tullibody"]
+faqs:
+  - question: "Which council handles planning and building warrants in Alloa and Tullibody?"
+    answer: "Clackmannanshire Council, not Stirling. Extensions and loft conversions need a building warrant. We arrange the drawings and the building warrant application through an architect or engineer we work with, and include it in the quote."
+  - question: "Do you charge extra to come to Alloa or Tullibody?"
+    answer: "No. Both are inside our normal working area, about eight miles east of Stirling, and you get the same free site visit and written quote as a customer in Stirling."
+  - question: "What work do you do most often in Alloa and Tullibody?"
+    answer: "Kitchens, flooring, doors and built-in storage, along with loft conversions where the roof allows and period joinery in the older sandstone streets."
 order: 5
 ---
-
-## Joiners and builders in Alloa and Tullibody
 
 Alloa is about eight miles east of Stirling along the A907, and Tullibody is on the way. Both are well inside our normal working area, so you get the same free site visit and written quote as a customer in Stirling. We also take on work in the Hillfoots villages, so ask when you enquire.
 
@@ -21,18 +26,4 @@ Alloa is about eight miles east of Stirling along the A907, and Tullibody is on 
 
 ## Planning and building warrants in Clackmannanshire
 
-Alloa and Tullibody are in the Clackmannanshire Council area, not Stirling, so planning applications and building warrants go to Clackmannanshire Council. The process is the same in practice: extensions and loft conversions need a building warrant, and we can guide you through it or work alongside your architect.
-
-## What we do in Alloa and Tullibody
-
-- Bespoke kitchen fitting, including worktops and appliance integration
-- Loft conversions, dormers and roof-light rooms
-- Single and two-storey extensions, managed from foundations to finish
-- General joinery: doors, windows, flooring, staircases, built-in storage and repairs
-
-## Working with us
-
-- Free site visit and written quote, with no obligation
-- One contractor managing joinery, plumbing, electrics and plastering
-- Fully insured, with over 20 years of hands-on joinery experience
-- Based in Stirling since 2016
+Alloa and Tullibody are in the Clackmannanshire Council area, not Stirling, so planning applications and building warrants go to Clackmannanshire Council. The process is the same in practice: extensions and loft conversions need a building warrant. We arrange the drawings and the building warrant application through an architect or engineer we work with, and include it in the quote.

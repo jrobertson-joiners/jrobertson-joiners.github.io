@@ -60,9 +60,9 @@ const relatedServices = (await getCollection('services'))
   <section class="bg-[var(--primary-dark)] text-white py-16">
     <div class="max-w-6xl mx-auto px-4">
       <nav class="text-sm text-white/70 mb-4" aria-label="Breadcrumb">
-        <a href="/" class="hover:text-white">Home</a>
+        <a href="/" class="inline-block py-3 -my-3 hover:text-white">Home</a>
         <span class="mx-2" aria-hidden="true">/</span>
-        <a href="/services/" class="hover:text-white">Services</a>
+        <a href="/services/" class="inline-block py-3 -my-3 hover:text-white">Services</a>
         <span class="mx-2" aria-hidden="true">/</span>
         <span class="text-white">{service.data.title}</span>
       </nav>
@@ -98,7 +98,7 @@ const relatedServices = (await getCollection('services'))
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {relatedServices.map(s => (
             <ServiceCard
-              title={s.data.title}
+              title={s.data.cardTitle ?? s.data.title}
               description={s.data.shortDescription}
               icon={s.data.icon}
               href={`/services/${s.id}/`}

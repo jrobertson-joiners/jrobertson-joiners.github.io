@@ -3,6 +3,44 @@ import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { SITE } from './src/data/site';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const projectDir = fileURLToPath(new URL('.', import.meta.url));
+const git = (/** @type {string[]} */ args) =>
+  execFileSync('git', args, { cwd: projectDir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+
+// Sitemap <lastmod>: the date of the last commit that touched a page's own
+// source. Left out when git history is missing or shallow (a depth-1 clone
+// would stamp every page with the same date), so the workflow checks out
+// full history.
+let historyAvailable = false;
+try {
+  historyAvailable = git(['rev-parse', '--is-shallow-repository']) === 'false';
+} catch {
+  historyAvailable = false;
+}
+
+/** @param {string} pathname e.g. '/services/kitchens/' */
+function sourcesFor(pathname) {
+  const parts = pathname.split('/').filter(Boolean);
+  if (parts.length === 0) return ['src/pages/index.astro'];
+  const collection = { services: 'services', areas: 'areas', portfolio: 'projects' }[parts[0]];
+  if (collection && parts.length === 1) return [`src/pages/${parts[0]}/index.astro`, `src/content/${collection}`];
+  if (collection) return [`src/content/${collection}/${parts[1]}.md`];
+  return [`src/pages/${parts[0]}.astro`];
+}
+
+/** @param {string} pathname */
+function lastModified(pathname) {
+  if (!historyAvailable) return undefined;
+  try {
+    const date = git(['log', '-1', '--format=%cI', '--', ...sourcesFor(pathname)]);
+    return date ? new Date(date).toISOString() : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 // Google Analytics 4 hosts, per Google's CSP guide for gtag.js
 // (developers.google.com/tag-platform/security/guides/csp). Only added when a
@@ -34,6 +72,10 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/404'),
+      serialize(item) {
+        const lastmod = lastModified(new URL(item.url).pathname);
+        return lastmod ? { ...item, lastmod } : item;
+      },
     }),
   ],
 

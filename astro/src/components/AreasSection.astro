@@ -24,21 +24,21 @@ for (const page of areaPages) {
   <div class="max-w-6xl mx-auto px-4">
     <h2 class="text-2xl font-bold text-slate-900 mb-4">Areas We Cover</h2>
     <p class="text-slate-600 mb-6">
-      Based in Stirling (FK8), we regularly work across the surrounding Central Scotland area:
+      Based in Stirling (FK8), we regularly work in the towns and villages around it:
     </p>
-    <ul class="grid gap-2 text-slate-700 sm:grid-cols-2 md:grid-cols-4">
+    <ul class="grid grid-cols-2 gap-x-4 md:gap-y-2 text-slate-700 md:grid-cols-4">
       {serviceAreas.map(area => {
         const href = pageFor.get(area);
         return (
           <li class="flex items-center gap-2">
-            <span class="h-2 w-2 rounded-full bg-[var(--accent-wood)]"></span>
-            {href ? <a href={href} class="hover:text-[var(--accent-wood)] hover:underline">{area}</a> : area}
+            <span class="h-2 w-2 shrink-0 rounded-full bg-[var(--accent-wood)]" aria-hidden="true"></span>
+            {href ? <a href={href} class="inline-block py-2.5 md:py-0 hover:text-[var(--accent-wood)] hover:underline">{area}</a> : <span class="inline-block py-2.5 md:py-0">{area}</span>}
           </li>
         );
       })}
     </ul>
     <p class="mt-6 text-sm">
-      <a href="/areas/" class="font-medium text-[var(--accent-wood)] hover:underline">See all the areas we cover</a>
+      <a href="/areas/" class="inline-block py-3 md:py-0 font-medium text-[var(--accent-wood)] hover:underline">See all the areas we cover</a>
     </p>
   </div>
 </section>
